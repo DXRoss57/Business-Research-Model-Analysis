@@ -1,0 +1,4 @@
+﻿check,status,result
+Clustered SE vs ordinary SE,APPLIED,"Where feasible, company-clustered covariance was specified."
+Complete-case composite,APPLIED,Composite means require every item in the composite for M01-M07.
+Negative/null reporting,APPLIED,All estimated models and failed estimations are retained.

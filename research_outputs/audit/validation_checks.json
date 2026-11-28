@@ -1,0 +1,15 @@
+{
+  "workbook_opened": true,
+  "sheet_names": [
+    "Danh mục tên gọi",
+    "Tổng hợp"
+  ],
+  "q2_items_found": 46,
+  "q2_items_expected": 46,
+  "respondents_after_blank_duplicate_filter": 536,
+  "companies": 91,
+  "identifier_names_not_in_public_tables": true,
+  "literature_verified": false,
+  "pdf_status": "CREATED & VERIFIED",
+  "pdf_engine": "ReportLab fallback"
+}

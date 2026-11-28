@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Survey source data and packages may contain identifying information.
+*.xlsx
+*.xls
+*.zip
+research_outputs/tables/data_dictionary.csv
+

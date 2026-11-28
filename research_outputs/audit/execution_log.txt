@@ -1,0 +1,7 @@
+RUN START 2026-11-20T16:43:55.000282+00:00
+INPUT=C:\Users\Le Ba Anh\Downloads\MCUT\Important\VSCode File\2023-VIII-Survey-Data-for-SPSS.xlsx
+SHA256=b83278ba5c95ba19a70f06053cf76c70658dc1bc4afe3eee225c4f1a7e264b9b
+PYTHON=3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+SEED=2026
+SHEETS=['Danh mục tên gọi', 'Tổng hợp']
+WEASYPRINT FAILED: cannot load library 'libgobject-2.0-0': error 0x7e.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'; using ReportLab fallback
