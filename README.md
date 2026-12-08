@@ -22,5 +22,11 @@ python -m pip install -r research_outputs\code\requirements.txt
 Place the source workbook in this directory, then run:
 
 ```powershell
-python research_outputs\code\run_analysis.py --input "2023-VIII-Survey-Data-for-SPSS.xlsx" --output-dir research_outputs --seed 2026
+python code\run_analysis.py --input "2023-VIII-Survey-Data-for-SPSS.xlsx" --output-dir research_outputs --seed 2026
+```
+
+## Tests
+
+```powershell
+python -m unittest discover -s tests -v
 ```

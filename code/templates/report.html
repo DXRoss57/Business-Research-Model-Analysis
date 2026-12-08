@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <title>Business Research Model Analysis</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; color: #1e293b; background: #f8fafc; }
+    header { background: #15324b; color: white; padding: 32px; }
+    main { max-width: 1180px; margin: auto; padding: 24px; }
+    .toc { position: sticky; top: 0; background: white; padding: 10px; border-bottom: 1px solid #ddd; z-index: 2; }
+    .toc a { margin-right: 14px; color: #315d88; text-decoration: none; }
+    .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .kpi { background: white; border: 1px solid #dbe4ed; border-radius: 8px; padding: 14px; }
+    .kpi b { display: block; font-size: 24px; }
+    section { background: white; margin: 16px 0; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px #cbd5e1; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; display: block; overflow-x: auto; }
+    th, td { border: 1px solid #dbe4ed; padding: 6px; text-align: left; }
+    th { background: #edf3f8; }
+    .figure { max-width: 100%; height: auto; }
+    .status { font-weight: bold; }
+    .footer { color: #64748b; font-size: 12px; }
+    .warning { background: #fff7ed; border-left: 4px solid #ea580c; padding: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Business Research Model Analysis</h1>
+    <p>Data-driven portfolio assessment and empirical survey analysis ({{ input_filename }})</p>
+  </header>
+  <nav class="toc">
+    <a href="#summary">Executive Summary</a>
+    <a href="#quality">Data Quality</a>
+    <a href="#mapping">Construct Mapping</a>
+    <a href="#models">Model Portfolio</a>
+    <a href="#results">Empirical Results</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+  <main>
+    <section id="summary">
+      <h2>Executive Summary</h2>
+      <div class="kpis">
+        <div class="kpi"><b>{{ n }}</b>Respondents</div>
+        <div class="kpi"><b>{{ companies }}</b>Companies</div>
+        <div class="kpi"><b>{{ q2 }}</b>Q2 items found</div>
+        <div class="kpi"><b>{{ candidate_count }}</b>Candidate models</div>
+        <div class="kpi"><b>{{ tested }} / {{ exploratory }}</b>Tested / exploratory</div>
+      </div>
+      <p><strong>Model priority based on the actual rubric:</strong> {% if top_models %}{{ top_models[0].model_id }} (score: {{ top_models[0].weighted_score_100 }}){% else %}None{% endif %}.</p>
+      <div class="warning">
+        <strong>Evidence status:</strong>
+        <span class="status">OBSERVED IN DATASET</span> describes source fields;
+        <span class="status">COMPUTED FROM DATASET</span> describes composites and estimates;
+        no external literature was verified.
+      </div>
+    </section>
+
+    <section id="quality">
+      <h2>Data Understanding and Quality Audit</h2>
+      <p>Workbook sheets: {{ sheet_names|join(', ') }}. Identity fields (respondent name and company code) are not displayed in this public report.</p>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Rows read after blank-row filtering</td><td>{{ n }}</td></tr>
+          <tr><td>Distinct companies</td><td>{{ companies }}</td></tr>
+          <tr><td>Duplicate respondent IDs</td><td>{{ quality.duplicate_respondent_ids }}</td></tr>
+          <tr><td>Exact duplicate rows removed</td><td>{{ quality.exact_duplicate_rows_removed }}</td></tr>
+          <tr><td>Companies with one respondent</td><td>{{ quality.one_respondent_companies }}</td></tr>
+          <tr><td>Companies with multiple respondents</td><td>{{ quality.multi_respondent_companies }}</td></tr>
+        </tbody>
+      </table>
+      {% if sample_img %}<img class="figure" src="data:image/png;base64,{{ sample_img }}" alt="Respondents per company distribution">{% endif %}
+      {% if missing_img %}<img class="figure" src="data:image/png;base64,{{ missing_img }}" alt="Missingness overview">{% endif %}
+    </section>
+
+    <section id="mapping">
+      <h2>Construct Mapping</h2>
+      {{ mapping_table|safe }}
+      <p>Construct labels are researcher-proposed and are not claimed to be externally validated scales.</p>
+      <h3>Scale Reliability (Cronbach's Alpha)</h3>
+      {{ reliability_table|safe }}
+    </section>
+
+    <section id="models">
+      <h2>Research Model Portfolio</h2>
+      {{ models_table|safe }}
+      <h3>Feasibility Ranking</h3>
+      {{ scores_table|safe }}
+      <h3>Model Diagrams</h3>
+      <p>Models 01–07: X composite/item(s) → Y composite/item(s), respondent unit, company-clustered OLS with dummy-encoded categorical controls (Q1.9, Q1.12) and numeric controls (Q1.8, Q1.10). Model 08: across-respondent company dispersion → company-level mean outcome.</p>
+    </section>
+
+    <section id="results">
+      <h2>Empirical Results</h2>
+      {{ results_table|safe }}
+      <p>All estimates are exploratory cross-sectional associations unless a status explicitly says otherwise. No result is interpreted as causal.</p>
+      {% if model_img %}<img class="figure" src="data:image/png;base64,{{ model_img }}" alt="Model comparison chart">{% endif %}
+      <h3>Robustness Checks</h3>
+      {{ robustness_table|safe }}
+    </section>
+
+    <section>
+      <h2>Limitations, Ethics and Reproducibility</h2>
+      <ul>
+        <li>Common-method bias is possible because X and Y are self-reported in the same survey.</li>
+        <li>Nested respondents require clustering; valid cluster count is shown in the results table.</li>
+        <li>Missing values and -1 coding are treated according to item context; no mean imputation is silently applied.</li>
+        <li>Person names and company codes are omitted from public output.</li>
+        <li>External literature: <strong>LITERATURE SEARCH NOT VERIFIED</strong>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>The top-ranked model is {{ top_models[0].model_id if top_models else 'None' }} according to this documented rubric. Managerial implications remain conditional and no causal inference is made.</p>
+    </section>
+
+    <section id="appendix">
+      <h2>Appendix and Reproducibility</h2>
+      <p>Machine-readable tables and the rerunnable script are supplied in <code>tables/</code>, <code>code/run_analysis.py</code>, and <code>audit/</code>. The raw workbook was not modified.</p>
+      <p class="footer">Generated: {{ timestamp }} | Seed: {{ seed }} | Input SHA-256: {{ checksum }}</p>
+    </section>
+  </main>
+</body>
+</html>
